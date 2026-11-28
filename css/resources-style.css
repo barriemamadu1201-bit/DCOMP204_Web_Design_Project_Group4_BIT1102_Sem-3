@@ -1,0 +1,31 @@
+/* Resources page */
+.page-hero {
+    --hero: url(../Images/career-desk.jpg)
+}
+
+.guides {
+    margin-bottom: 34px
+}
+
+.guides .card {
+    border-top: 5px solid var(--pri)
+}
+
+details {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--pri);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 10px
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700
+}
+
+details p {
+    margin: 10px 0 0;
+    color: var(--mute)
+}
