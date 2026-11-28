@@ -1,0 +1,38 @@
+/* Opportunities page */
+.page-hero {
+    --hero: url(../Images/job-interview.jpg)
+}
+
+.filters {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    margin: 20px 0
+}
+
+@media(max-width:700px) {
+    .filters {
+        grid-template-columns: 1fr
+    }
+}
+
+.only {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    margin: 0
+}
+
+.only input {
+    width: auto
+}
+
+#dlg .lg {
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #fff;
+    margin-bottom: 10px
+}

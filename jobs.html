@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Search, filter, view and save graduate jobs and internships in Sierra Leone.">
+    <title>Jobs and Internships | GradStart SL</title>
+    <meta property="og:title" content="Jobs and Internships | GradStart SL">
+    <meta property="og:description"
+        content="Search, filter, view and save graduate jobs and internships in Sierra Leone.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0b3d73">
+    <link rel="icon" href="Images/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/jobs-style.css">
+</head>
+
+<body data-page="jobs">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="wrap bar"><a class="logo" href="index.html"><img src="Images/logo.svg" alt="" width="36"
+                    height="36"><b>Grad<span>Start</span> SL</b></a><button class="ic" id="menu" aria-label="Menu"
+                aria-expanded="false" aria-controls="nav">☰</button>
+            <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="jobs.html"
+                    aria-current="page">Opportunities</a><a href="talent.html">Talent</a><a
+                    href="services.html">Services</a><a href="resources.html">Resources</a><a
+                    href="about.html">About</a><a href="contact.html">Contact</a><a href="saved.html">Saved <span
+                        class="badge" id="sc">0</span></a><span id="acct"></span><button class="ic" id="theme"
+                    aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+                    </svg></button></nav>
+        </div>
+    </header>
+    <main id="main">
+        <div class="page-hero">
+            <div class="wrap">
+                <h1>Jobs and internships</h1>
+                <p>Sample listings for demonstration. Search, sort, view details and save the ones you like.</p>
+            </div>
+        </div>
+        <section class="sec">
+            <div class="wrap">
+                <div class="filters"><input id="q" type="search" placeholder="Search title or company…"
+                        aria-label="Search"><select id="ft" aria-label="Type">
+                        <option value="">All types</option>
+                        <option>Job</option>
+                        <option>Internship</option>
+                    </select><select id="ff" aria-label="Field">
+                        <option value="">All fields</option>
+                        <option>ICT</option>
+                        <option>Finance</option>
+                        <option>Health</option>
+                        <option>Education</option>
+                        <option>Agriculture</option>
+                    </select><select id="fs" aria-label="Sort">
+                        <option value="new">Newest first</option>
+                        <option value="close">Closing soon</option>
+                    </select></div>
+                <p><label class="only"><input type="checkbox" id="onlysaved"> Show saved only</label></p>
+                <p id="count" aria-live="polite" class="mute"></p>
+                <div class="grid" id="list"></div>
+            </div>
+        </section>
+        <dialog id="dlg" aria-label="Job details"></dialog>
+    </main>
+    <footer>
+        <div class="wrap">
+            <p><a href="index.html">Home</a><a href="jobs.html">Opportunities</a><a href="talent.html">Talent</a><a
+                    href="services.html">Services</a><a href="resources.html">Resources</a><a
+                    href="about.html">About</a><a href="contact.html">Contact</a><a href="saved.html">Saved</a></p>©
+            2026 GradStart SL · Freetown, Sierra Leone · barriemamadu015@gmail.com · +23231305987 · Group 4 student
+            project, Limkokwing University of Creative Technology, Sierra Leone
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
