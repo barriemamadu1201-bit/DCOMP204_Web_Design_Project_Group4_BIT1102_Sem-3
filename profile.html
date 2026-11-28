@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description"
+        content="Build a verified student or graduate profile with your skills, capstone project and CV.">
+    <title>Create Student Profile | GradStart SL</title>
+    <meta property="og:title" content="Create Student Profile | GradStart SL">
+    <meta property="og:description"
+        content="Build a verified student or graduate profile with your skills, capstone project and CV.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0b3d73">
+    <link rel="icon" href="Images/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile-style.css">
+</head>
+
+<body data-page="profile">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="wrap bar"><a class="logo" href="index.html"><img src="Images/logo.svg" alt="" width="36"
+                    height="36"><b>Grad<span>Start</span> SL</b></a><button class="ic" id="menu" aria-label="Menu"
+                aria-expanded="false" aria-controls="nav">☰</button>
+            <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="jobs.html">Opportunities</a><a
+                    href="talent.html">Talent</a><a href="services.html">Services</a><a
+                    href="resources.html">Resources</a><a href="about.html">About</a><a
+                    href="contact.html">Contact</a><a href="saved.html">Saved <span class="badge"
+                        id="sc">0</span></a><span id="acct"></span><button class="ic" id="theme"
+                    aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+                    </svg></button></nav>
+        </div>
+    </header>
+    <main id="main">
+        <div class="page-hero">
+            <div class="wrap">
+                <h1>Build your student profile</h1>
+                <p>Show your degree, skills and capstone work to employers across Sierra Leone.</p>
+            </div>
+        </div>
+        <section class="sec">
+            <div class="wrap layout">
+                <div class="card" id="sn">
+                    <div id="done" class="ok" role="status">Your profile has been submitted. Employers can now find you
+                        in the <a href="talent.html">talent directory</a>.</div>
+                    <form id="pf2" novalidate>
+                        <ol class="steps">
+                            <li>1. Personal</li>
+                            <li>2. Education</li>
+                            <li>3. Skills &amp; CV</li>
+                            <li>4. Career</li>
+                        </ol>
+                        <div class="progress" aria-hidden="true"><i></i></div>
+                        <p class="mute" id="pct" aria-live="polite"></p>
+                        <fieldset>
+                            <legend>Personal and contact details</legend>
+                            <div class="field"><label for="pn">Full name</label><input id="pn" autocomplete=name>
+                                <div class="err"></div>
+                            </div>
+                            <div class="field"><label for="pe">Email</label><input id="pe" type="email"
+                                    autocomplete=email>
+                                <div class="err"></div>
+                            </div>
+                            <div class="field"><label for="pp">Phone (+232…)</label><input id="pp" type="tel"
+                                    placeholder="+23276123456">
+                                <div class="err"></div>
+                            </div>
+                            <div class="field"><label for="pd">District</label><select id="pd">
+                                    <option value="">Choose…</option>
+                                    <option>Western Area Urban</option>
+                                    <option>Western Area Rural</option>
+                                    <option>Bo</option>
+                                    <option>Kenema</option>
+                                    <option>Bombali</option>
+                                    <option>Kono</option>
+                                    <option>Port Loko</option>
+                                    <option>Other</option>
+                                </select>
+                                <div class="err"></div>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Education and academic background</legend>
+                            <div class="field"><label for="pu">University or college</label><input id="pu">
+                                <div class="err"></div>
+                            </div>
+                            <div class="field"><label for="pg">Programme (e.g. B.Sc. Computer Science)</label><input
+                                    id="pg">
+                                <div class="err"></div>
+                            </div>
+                            <div class="field"><label for="pl">Level</label><select id="pl">
+                                    <option value="">Choose…</option>
+                                    <option>Final-year student</option>
+                                    <option>Year 1–3 student</option>
+                                    <option>Recent graduate</option>
+                                    <option>Alumni</option>
+                                </select>
+                                <div class="err"></div>
+                            </div>
+                            <div class="field"><label for="pc">Class or GPA (e.g. Second Class Upper,
+                                    3.72)</label><input id="pc">
+                                <div class="err"></div>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Skills, capstone project and CV</legend>
+                            <div class="field"><label for="ps">Skills (up to 10)</label>
+                                <div class="addrow"><input id="ps" placeholder="Type a skill and press Enter"><button
+                                        class="btn sm" type="button" id="addsk">Add</button></div>
+                                <div class="chips" id="chips" aria-live="polite"></div><small class="mute"
+                                    id="skn"></small>
+                                <div class="sugg"><br><button type="button">Python</button><button
+                                        type="button">Excel</button><button type="button">Communication</button><button
+                                        type="button">Data Entry</button><button type="button">Figma</button></div>
+                                <div class="err"></div>
+                            </div>
+                            <div class="field"><label for="pt">Final-year capstone project title</label><input id="pt">
+                                <div class="err"></div>
+                            </div>
+                            <div class="field"><label for="pa">Project abstract</label><textarea id="pa" rows="4"
+                                    maxlength="1000"></textarea>
+                                <div class="count" id="ac">0 / 1,000</div>
+                                <div class="err"></div>
+                            </div>
+                            <div class="field"><label for="pf">CV (PDF or Word, max 5 MB)</label>
+                                <div class="cvbox"><input id="pf" type="file" accept=".pdf,.doc,.docx"><span id="cvn">No
+                                        file chosen</span><button type="button" class="btn ghost sm" id="pv2">Preview
+                                        CV</button></div>
+                                <div class="err"></div>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Career intentions</legend>
+                            <div class="field"><label>Looking for</label>
+                                <div class="radios"><label><input type="radio" name="pty" checked>
+                                        Job</label><label><input type="radio" name="pty">
+                                        Internship</label><label><input type="radio" name="pty"> Traineeship</label>
+                                </div>
+                            </div>
+                            <div class="field"><label for="pr">Role you want (e.g. Junior Web Developer)</label><input
+                                    id="pr">
+                                <div class="err"></div>
+                            </div>
+                            <div class="field"><label for="pv">Availability</label><select id="pv">
+                                    <option value="">Choose…</option>
+                                    <option>Immediately</option>
+                                    <option>Within 1 month</option>
+                                    <option>After graduation</option>
+                                    <option>Summer only</option>
+                                </select>
+                                <div class="err"></div>
+                            </div>
+                            <div class="field"><label
+                                    style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="pk"
+                                        type="checkbox" style="width:auto"> I agree that employers may view my profile
+                                    (student demo).</label>
+                                <div class="err"></div>
+                            </div>
+                        </fieldset>
+                        <div class="nav2"><button type="button" class="btn ghost" id="back">Back</button><button
+                                type="button" class="btn ghost" id="draft">Save draft</button><button type="button"
+                                class="btn" id="next">Save &amp; continue</button></div>
+                        <p class="mute" id="dmsg" role="status"></p>
+                    </form>
+                </div>
+                <aside class="card preview" aria-label="Live profile preview"><span class="status"
+                        style="background:var(--bg);color:var(--blue)">Live preview</span>
+                    <h3 id="vn">Your name</h3>
+                    <p class="deg" id="vd" style="margin:0;color:var(--blue);font-weight:700">Your programme</p>
+                    <p class="mute" id="vu">Your university</p>
+                    <div id="vk"></div>
+                    <p><b>Looking for:</b> <span id="vr">Role</span></p>
+                </aside>
+                <dialog id="cvdlg" aria-label="CV preview">
+                    <h2>CV preview</h2>
+                    <div id="cvbody"></div>
+                    <p><button class="ic" id="cvx" type="button">Close</button></p>
+                </dialog>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <p><a href="index.html">Home</a><a href="jobs.html">Opportunities</a><a href="talent.html">Talent</a><a
+                    href="services.html">Services</a><a href="resources.html">Resources</a><a
+                    href="about.html">About</a><a href="contact.html">Contact</a><a href="saved.html">Saved</a></p>©
+            2026 GradStart SL · Freetown, Sierra Leone · barriemamadu015@gmail.com · +23231305987 · Group 4 student
+            project, Limkokwing University of Creative Technology, Sierra Leone
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

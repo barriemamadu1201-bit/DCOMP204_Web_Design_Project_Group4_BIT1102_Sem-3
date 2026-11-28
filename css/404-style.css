@@ -1,0 +1,11 @@
+/* 404 page */
+.lost {
+    text-align: center;
+    padding: 60px 20px
+}
+
+.lost img {
+    max-width: 360px;
+    margin: 0 auto 20px;
+    border-radius: 14px
+}
