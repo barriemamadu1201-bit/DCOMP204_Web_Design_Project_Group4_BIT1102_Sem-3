@@ -1,0 +1,17 @@
+/* Contact page */
+.page-hero {
+    --hero: url(../Images/freetown-office.jpg)
+}
+
+.info img {
+    border-radius: 14px;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    width: 100%;
+    margin-bottom: 16px;
+    box-shadow: var(--sh)
+}
+
+.info p {
+    line-height: 2
+}

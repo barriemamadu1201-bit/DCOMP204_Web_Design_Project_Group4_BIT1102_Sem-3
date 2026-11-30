@@ -1,0 +1,19 @@
+/* Saved opportunities page */
+.page-hero {
+    --hero: url(../Images/reviewing-jobs.jpg)
+}
+
+.empty {
+    text-align: center;
+    grid-column: 1/-1
+}
+
+.empty img {
+    max-width: 320px;
+    margin: 0 auto 12px;
+    border-radius: 12px
+}
+
+.sub {
+    margin-top: 48px
+}
