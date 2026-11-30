@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Support for graduates and a simple way for employers to find them.">
+    <title>Services | GradStart SL</title>
+    <meta property="og:title" content="Services | GradStart SL">
+    <meta property="og:description" content="Support for graduates and a simple way for employers to find them.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0b3d73">
+    <link rel="icon" href="Images/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/services-style.css">
+</head>
+
+<body data-page="services">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="wrap bar"><a class="logo" href="index.html"><img src="Images/logo.svg" alt="" width="36"
+                    height="36"><b>Grad<span>Start</span> SL</b></a><button class="ic" id="menu" aria-label="Menu"
+                aria-expanded="false" aria-controls="nav">☰</button>
+            <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="jobs.html">Opportunities</a><a
+                    href="talent.html">Talent</a><a href="services.html" aria-current="page">Services</a><a
+                    href="resources.html">Resources</a><a href="about.html">About</a><a
+                    href="contact.html">Contact</a><a href="saved.html">Saved <span class="badge"
+                        id="sc">0</span></a><span id="acct"></span><button class="ic" id="theme"
+                    aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+                    </svg></button></nav>
+        </div>
+    </header>
+    <main id="main">
+        <div class="page-hero">
+            <div class="wrap">
+                <h1>Services</h1>
+                <p>Support for graduates and a simple way for employers to find them.</p>
+            </div>
+        </div>
+        <section class="sec">
+            <div class="wrap">
+                <h2>For graduates</h2>
+                <div class="grid svc">
+                    <div class="card"><img class="cover" src="Images/reviewing-jobs.jpg"
+                            alt="Graduate reviewing job matches on a tablet" width="640" height="360" loading="lazy">
+                        <h3>Job matching</h3>
+                        <p>Get alerts when roles match your field and location.</p>
+                    </div>
+                    <div class="card"><img class="cover" src="Images/career-desk.jpg"
+                            alt="Desk with CV, laptop and notebook" width="640" height="360" loading="lazy">
+                        <h3>CV review</h3>
+                        <p>Practical feedback on your CV and cover letter.</p>
+                    </div>
+                    <div class="card"><img class="cover" src="Images/students-coworking.jpg"
+                            alt="Graduates in a career workshop" width="640" height="360" loading="lazy">
+                        <h3>Career workshops</h3>
+                        <p>Interview practice, workplace skills and networking sessions.</p>
+                    </div>
+                </div>
+                <div class="cols mt" id="employers">
+                    <div>
+                        <h2>For employers: post a job</h2>
+                        <p class="mute">Tell us about your vacancy and we will review and publish it. Messages go
+                            straight to our team.</p><img class="photo" src="Images/freetown-office.jpg"
+                            alt="Office buildings on a Freetown street" width="640" height="400" loading="lazy">
+                    </div>
+                    <form id="ef" novalidate class="card">
+                        <div class="field"><label for="en">Company name</label><input id="en">
+                            <div class="err"></div>
+                        </div>
+                        <div class="field"><label for="ee">Contact email</label><input id="ee" type="email">
+                            <div class="err"></div>
+                        </div>
+                        <div class="field"><label for="et">Job title</label><input id="et">
+                            <div class="err"></div>
+                        </div>
+                        <div class="field"><label for="ey">Type</label><select id="ey">
+                                <option value="">Choose…</option>
+                                <option>Full-time</option>
+                                <option>Part-time</option>
+                                <option>Internship</option>
+                                <option>Contract</option>
+                            </select>
+                            <div class="err"></div>
+                        </div>
+                        <div class="field"><label for="ed">Description</label><textarea id="ed" rows="4"></textarea>
+                            <div class="err"></div>
+                        </div>
+                        <button class="btn" type="submit" style="margin-top:14px">Submit vacancy</button>
+                        <div class="ok" role="status"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <p><a href="index.html">Home</a><a href="jobs.html">Opportunities</a><a href="talent.html">Talent</a><a
+                    href="services.html">Services</a><a href="resources.html">Resources</a><a
+                    href="about.html">About</a><a href="contact.html">Contact</a><a href="saved.html">Saved</a></p>©
+            2026 GradStart SL · Freetown, Sierra Leone · barriemamadu015@gmail.com · +23231305987 · Group 4 student
+            project, Limkokwing University of Creative Technology, Sierra Leone
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

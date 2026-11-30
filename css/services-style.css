@@ -1,0 +1,22 @@
+/* Services page */
+.page-hero {
+    --hero: url(../Images/students-coworking.jpg)
+}
+
+.svc .card {
+    border-top: 5px solid var(--pri)
+}
+
+#employers .photo {
+    border-radius: 14px;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    width: 100%;
+    margin-top: 12px;
+    box-shadow: var(--sh)
+}
+
+.perks {
+    padding-left: 20px;
+    color: var(--mute)
+}

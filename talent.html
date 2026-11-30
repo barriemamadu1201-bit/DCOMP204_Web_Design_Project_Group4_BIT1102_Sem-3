@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description"
+        content="Browse verified Sierra Leonean students and graduates ready for internships and entry-level jobs.">
+    <title>Graduate Talent Directory | GradStart SL</title>
+    <meta property="og:title" content="Graduate Talent Directory | GradStart SL">
+    <meta property="og:description"
+        content="Browse verified Sierra Leonean students and graduates ready for internships and entry-level jobs.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0b3d73">
+    <link rel="icon" href="Images/logo.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/talent-style.css">
+</head>
+
+ <body data-page="talent">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="wrap bar"><a class="logo" href="index.html"><img src="Images/logo.svg" alt="" width="36"
+                    height="36"><b>Grad<span>Start</span> SL</b></a><button class="ic" id="menu" aria-label="Menu"
+                aria-expanded="false" aria-controls="nav">☰</button>
+            <nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="jobs.html">Opportunities</a><a
+                    href="talent.html" aria-current="page">Talent</a><a href="services.html">Services</a><a
+                    href="resources.html">Resources</a><a href="about.html">About</a><a
+                    href="contact.html">Contact</a><a href="saved.html">Saved <span class="badge"
+                        id="sc">0</span></a><span id="acct"></span><button class="ic" id="theme"
+                    aria-label="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+                    </svg></button></nav>
+        </div>
+    </header>
+    <main id="main">
+        <div class="page-hero">
+            <div class="wrap">
+                <h1>Discover Sierra Leone’s next generation of talent</h1>
+                <p>Browse qualified students, upcoming graduates and recent alumni ready for internships, traineeships
+                    and entry-level jobs.</p>
+            </div>
+        </div>
+        <section class="sec">
+            <div class="wrap">
+                <p class="note"><b>Sample profiles.</b> These candidates are examples created for this student project.
+                </p>
+                <div class="tfilters"><input id="tq" type="search" placeholder="Search name, university, skills…"
+                        aria-label="Search candidates"><select id="tl" aria-label="Level">
+                        <option value="">All levels</option>
+                        <option>Student</option>
+                        <option>Graduate</option>
+                    </select><select id="tf" aria-label="Field">
+                        <option value="">All fields</option>
+                        <option>ICT</option>
+                        <option>Finance</option>
+                        <option>Health</option>
+                        <option>Agriculture</option>
+                        <option>Engineering</option>
+                    </select><select id="tp" aria-label="Preference">
+                        <option value="">All preferences</option>
+                        <option>Job</option>
+                        <option>Internship</option>
+                        <option>Traineeship</option>
+                    </select><select id="td" aria-label="District">
+                        <option value="">All districts</option>
+                        <option>Western Area</option>
+                        <option>Bo</option>
+                        <option>Kenema</option>
+                        <option>Bombali</option>
+                    </select></div>
+                <div class="tbar">
+                    <div>Trending skills: <button class="tag chipq" data-q="React" type="button">#React</button><button
+                            class="tag chipq" data-q="Python" type="button">#Python</button><button class="tag chipq"
+                            data-q="Excel" type="button">#Excel</button><button class="tag chipq" data-q="Epidemiology"
+                            type="button">#Epidemiology</button><button class="tag chipq" data-q="Agribusiness"
+                            type="button">#Agribusiness</button></div><label class="only"><input type="checkbox"
+                            id="tv"> Verified only</label><b id="tcount" aria-live="polite"></b>
+                </div>
+                <div class="grid" id="tlist"></div>
+                <dialog id="tdlg" aria-label="Candidate profile"></dialog>
+                <div class="cta">
+                    <h2>Are you a student or graduate?</h2>
+                    <p>Build your profile and let employers find you.</p>
+                    <div class="row"><a class="btn light" href="profile.html">Create student profile</a><a
+                            class="btn outline-w" href="services.html#employers">Post a job or internship</a></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <p><a href="index.html">Home</a><a href="jobs.html">Opportunities</a><a href="talent.html">Talent</a><a
+                    href="services.html">Services</a><a href="resources.html">Resources</a><a
+                    href="about.html">About</a><a href="contact.html">Contact</a><a href="saved.html">Saved</a></p>©
+            2026 GradStart SL · Freetown, Sierra Leone · barriemamadu015@gmail.com · +23231305987 · Group 4 student
+            project, Limkokwing University of Creative Technology, Sierra Leone
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script src="js/talent.js"></script>
+</body>
+
+</html>
