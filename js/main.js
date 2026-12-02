@@ -1,6 +1,7 @@
 (function () {
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const TO = "barriemamadu015@gmail.com", P = document.body.dataset.page;
+    const FORMSPREE = "https://formspree.io/f/mwlojoyo";
     /* ---------- shared header and footer ---------- */
     let U = null; try { U = JSON.parse(localStorage.getItem("gs_user") || "null") } catch (e) { }
     const NAV = [["index", "Home"], ["jobs", "Opportunities"], ["services", "Services"], ["resources", "Resources"], ["about", "About"], ["contact", "Contact"], ["saved", "Saved"]];
@@ -63,7 +64,8 @@
     function validate(rules) { let ok = true; rules.forEach(([id, test, msg]) => { const el = $(id), f = el.closest(".field"), good = test(el.value.trim(), el); f.classList.toggle("bad", !good); f.querySelector(".err").textContent = good ? "" : msg; if (!good) ok = false }); return ok }
     async function mail(form, subject, data) {
         const ok = $(".ok", form), btn = $("button[type=submit]", form), old = btn.textContent; btn.disabled = true; btn.textContent = "Sending…"; ok.style.display = "none";
-        try { const r = await fetch("https://formsubmit.co/ajax/" + TO, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...data, _subject: subject, _replyto: data.email, _template: "table", _captcha: "false" }) }); const d = await r.json(); if (!r.ok || d.success === "false") throw 0; ok.textContent = "Thank you! Your message has been sent."; form.reset() }
+        /* sends the message to Formspree (https://formspree.io/f/mwlojoyo) */
+        try { const r = await fetch(FORMSPREE, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...data, _subject: subject, _replyto: data.email }) }); if (!r.ok) throw 0; ok.textContent = "Thank you! Your message has been sent."; form.reset() }
         catch (x) { location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(Object.entries(data).map(([k, v]) => k + ": " + v).join("\n")); ok.textContent = "Your email app has opened with the message ready. Press send to deliver it." }
         ok.style.display = "block"; btn.disabled = false; btn.textContent = old
     }
