@@ -213,6 +213,128 @@ nav a.btn:hover {
     display: contents
 }
 
+/* User Menu Dropdown Styles */
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.user-avatar {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.user-avatar:hover {
+    transform: scale(1.05);
+}
+
+.avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--pri));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: "Bricolage Grotesque", sans-serif;
+    box-shadow: 0 2px 8px rgba(11, 61, 115, 0.2);
+    transition: box-shadow 0.2s ease;
+}
+
+.user-avatar:hover .avatar-circle {
+    box-shadow: 0 4px 12px rgba(11, 61, 115, 0.3);
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(8, 44, 84, 0.15);
+    min-width: 240px;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.user-dropdown[hidden] {
+    display: none;
+}
+
+.user-info {
+    padding: 16px;
+    background: linear-gradient(135deg, rgba(11, 61, 115, 0.05), rgba(127, 180, 240, 0.05));
+}
+
+.user-info strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+.user-info small {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--mute);
+}
+
+.user-dropdown hr {
+    margin: 0;
+    border: none;
+    border-top: 1px solid var(--line);
+}
+
+.user-dropdown a,
+.user-dropdown button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--ink);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+    transition: background 0.2s ease;
+}
+
+.user-dropdown a:hover,
+.user-dropdown button:hover {
+    background: var(--hover);
+}
+
+.user-dropdown a svg,
+.user-dropdown button svg {
+    flex-shrink: 0;
+    color: var(--blue);
+}
+
+.user-dropdown button {
+    color: #e74c3c;
+}
+
+.user-dropdown button svg {
+    color: #e74c3c;
+}
+
 .ic {
     flex: none;
     line-height: 1;
@@ -249,6 +371,31 @@ nav a.btn:hover {
         display: flex;
         flex-direction: column;
         align-items: stretch
+    }
+    
+    /* Mobile user menu adjustments */
+    .user-menu {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 8px 11px;
+    }
+    
+    .user-avatar {
+        margin-left: 0;
+    }
+    
+    .user-dropdown {
+        position: static;
+        box-shadow: none;
+        border: none;
+        border-top: 1px solid var(--line);
+        border-radius: 0;
+        width: 100%;
+        margin-top: 8px;
+    }
+    
+    .user-info {
+        background: none;
     }
 
     nav {

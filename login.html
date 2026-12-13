@@ -53,12 +53,24 @@
                         <form id="lf" novalidate>
                             <h2>Log in</h2>
                             <p class="mute">Use the email and password you registered with.</p>
-                            <div class="field"><label for="le">Email</label><input id="le" type="email"
-                                    autocomplete="email">
+                            <div class="field"><label for="le">Email <span style="color: #e74c3c;">*</span></label><input id="le" 
+                                type="email"
+                                placeholder="yourname@example.com"
+                                required
+                                autocomplete="email"
+                                pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                                maxlength="100"
+                                aria-required="true">
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="lp">Password</label>
-                                <div class="pw"><input id="lp" type="password" autocomplete="current-password"><button
+                            <div class="field"><label for="lp">Password <span style="color: #e74c3c;">*</span></label>
+                                <div class="pw"><input id="lp" 
+                                    type="password" 
+                                    placeholder="Enter your password"
+                                    required
+                                    minlength="8"
+                                    autocomplete="current-password"
+                                    aria-required="true"><button
                                         type="button" class="eye" data-t="lp"
                                         aria-label="Show password">&#128065;</button></div>
                                 <div class="err"></div>
@@ -71,23 +83,48 @@
                         <form id="rf" novalidate>
                             <h2>Create account</h2>
                             <p class="mute">It takes less than a minute.</p>
-                            <div class="field"><label for="rn">Full name</label><input id="rn" autocomplete="name">
+                            <div class="field"><label for="rn">Full name <span style="color: #e74c3c;">*</span></label><input id="rn" 
+                                type="text"
+                                placeholder="Enter your full name"
+                                required
+                                minlength="2"
+                                maxlength="100"
+                                autocomplete="name"
+                                aria-required="true">
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="re">Email</label><input id="re" type="email"
-                                    autocomplete="email">
+                            <div class="field"><label for="re">Email <span style="color: #e74c3c;">*</span></label><input id="re" 
+                                type="email"
+                                placeholder="yourname@example.com"
+                                required
+                                pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                                maxlength="100"
+                                autocomplete="email"
+                                aria-required="true">
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="rp">Password</label>
-                                <div class="pw"><input id="rp" type="password" autocomplete="new-password"><button
+                            <div class="field"><label for="rp">Password <span style="color: #e74c3c;">*</span></label>
+                                <div class="pw"><input id="rp" 
+                                    type="password" 
+                                    placeholder="At least 8 characters with a number"
+                                    required
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    aria-required="true"><button
                                         type="button" class="eye" data-t="rp"
                                         aria-label="Show password">&#128065;</button></div>
                                 <div class="meter" id="meter"><i></i></div><small class="mute" id="mtxt"
                                     aria-live="polite"></small>
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="rc">Confirm password</label>
-                                <div class="pw"><input id="rc" type="password" autocomplete="new-password"><button
+                            <div class="field"><label for="rc">Confirm password <span style="color: #e74c3c;">*</span></label>
+                                <div class="pw"><input id="rc" 
+                                    type="password" 
+                                    placeholder="Re-enter your password"
+                                    required
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    aria-required="true"><button
                                         type="button" class="eye" data-t="rc"
                                         aria-label="Show password">&#128065;</button></div>
                                 <div class="err"></div>

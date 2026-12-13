@@ -46,22 +46,42 @@
         <section class="sec">
             <div class="wrap cols">
                 <!-- Sent to GradStart's Formspree account - every submission arrives by email -->
-                <form id="contactForm" action="https://formspree.io/f/mwlojoyo" method="POST" novalidate>
+                <form id="cf" action="https://formspree.io/f/xpprdlvz"
+  method="POST" novalidate>
                     <input type="hidden" name="_subject" value="New message from GradStart SL website">
-                    <div class="field"><label for="cn">Full name</label><input id="cn" name="name"
-                            autocomplete="name">
-                        <div class="err"></div>
+                    <div class="field"><label for="cn">Full name <span style="color: #e74c3c;">*</span></label><input id="cn" name="name"
+                            type="text"
+                            autocomplete="name"
+                            placeholder="Enter your full name"
+                            required
+                            minlength="2"
+                            maxlength="100"
+                            aria-required="true"
+                            aria-describedby="cn-error">
+                        <div class="err" id="cn-error" aria-live="polite"></div>
                     </div>
-                    <div class="field"><label for="ce">Email</label><input id="ce" name="email" type="email"
-                            autocomplete="email">
-                        <div class="err"></div>
+                    <div class="field"><label for="ce">Email <span style="color: #e74c3c;">*</span></label><input id="ce" name="email" type="email"
+                            autocomplete="email"
+                            placeholder="yourname@example.com"
+                            required
+                            pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                            maxlength="100"
+                            aria-required="true"
+                            aria-describedby="ce-error">
+                        <div class="err" id="ce-error" aria-live="polite"></div>
                     </div>
-                    <div class="field"><label for="cm">Message</label><textarea id="cm" name="message"
-                            rows="5"></textarea>
-                        <div class="err"></div>
+                    <div class="field"><label for="cm">Message <span style="color: #e74c3c;">*</span></label><textarea id="cm" name="message"
+                            rows="5"
+                            placeholder="Tell us what's on your mind..."
+                            required
+                            minlength="10"
+                            maxlength="1000"
+                            aria-required="true"
+                            aria-describedby="cm-error"></textarea>
+                        <div class="err" id="cm-error" aria-live="polite"></div>
                     </div>
                     <button class="btn" type="submit" style="margin-top:14px">Send message</button>
-                    <div class="ok" role="status"></div>
+                    <div class="ok" role="status" aria-live="polite"></div>
                 </form>
                 <div class="info"><img class="" src="Images/freetown-office.jpg"
                         alt="Modern office building on a Freetown street" width="640" height="360" loading="lazy">
@@ -84,6 +104,81 @@
         </div>
     </footer>
     <script src="js/main.js"></script>
+    <script>
+        // Enhanced contact form validation
+        (function() {
+            const form = document.getElementById('cf');
+            if (!form) return;
+
+            const nameInput = document.getElementById('cn');
+            const emailInput = document.getElementById('ce');
+            const messageInput = document.getElementById('cm');
+
+            // Real-time validation feedback
+            function validateField(input, validationFn, errorMsg) {
+                const field = input.closest('.field');
+                const errorDiv = field.querySelector('.err');
+                const isValid = validationFn(input.value.trim());
+                
+                field.classList.toggle('bad', !isValid && input.value.length > 0);
+                errorDiv.textContent = (!isValid && input.value.length > 0) ? errorMsg : '';
+                
+                return isValid || input.value.length === 0;
+            }
+
+            // Validation rules
+            const validations = {
+                name: {
+                    fn: (val) => val.length >= 2 && val.length <= 100 && /^[a-zA-Z\s'-]+$/.test(val),
+                    msg: 'Please enter a valid name (2-100 characters, letters only)'
+                },
+                email: {
+                    fn: (val) => /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(val),
+                    msg: 'Please enter a valid email address'
+                },
+                message: {
+                    fn: (val) => val.length >= 10 && val.length <= 1000,
+                    msg: 'Message must be between 10 and 1000 characters'
+                }
+            };
+
+            // Add blur event listeners for real-time validation
+            nameInput.addEventListener('blur', () => {
+                validateField(nameInput, validations.name.fn, validations.name.msg);
+            });
+
+            emailInput.addEventListener('blur', () => {
+                validateField(emailInput, validations.email.fn, validations.email.msg);
+            });
+
+            messageInput.addEventListener('blur', () => {
+                validateField(messageInput, validations.message.fn, validations.message.msg);
+            });
+
+            // Clear error on input
+            [nameInput, emailInput, messageInput].forEach(input => {
+                input.addEventListener('input', () => {
+                    if (input.value.length > 0) {
+                        const field = input.closest('.field');
+                        field.classList.remove('bad');
+                    }
+                });
+            });
+
+            // Character counter for message field
+            messageInput.addEventListener('input', () => {
+                const charCount = messageInput.value.length;
+                const errorDiv = messageInput.closest('.field').querySelector('.err');
+                
+                if (charCount > 0 && charCount < 1000) {
+                    if (!errorDiv.textContent || !errorDiv.textContent.includes('must be between')) {
+                        errorDiv.textContent = `${charCount}/1000 characters`;
+                        errorDiv.style.color = charCount < 10 ? '#e74c3c' : '#7f8c8d';
+                    }
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

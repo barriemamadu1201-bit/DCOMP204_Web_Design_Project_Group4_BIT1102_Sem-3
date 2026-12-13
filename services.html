@@ -70,30 +70,68 @@
                             straight to our team.</p><img class="photo" src="Images/freetown-office.jpg"
                             alt="Office buildings on a Freetown street" width="640" height="400" loading="lazy">
                     </div>
-                    <form id="ef" novalidate class="card">
-                        <div class="field"><label for="en">Company name</label><input id="en">
-                            <div class="err"></div>
+                    <form id="ef" action="https://formspree.io/f/xpprdlvz" method="POST" novalidate class="card">
+                        <input type="hidden" name="_subject" value="New job posting from GradStart SL website">
+                        <div class="field"><label for="en">Company name <span style="color: #e74c3c;">*</span></label><input id="en" 
+                            name="company"
+                            type="text"
+                            placeholder="Enter your company name"
+                            required
+                            minlength="2"
+                            maxlength="100"
+                            aria-required="true"
+                            aria-describedby="en-error">
+                            <div class="err" id="en-error" aria-live="polite"></div>
                         </div>
-                        <div class="field"><label for="ee">Contact email</label><input id="ee" type="email">
-                            <div class="err"></div>
+                        <div class="field"><label for="ee">Contact email <span style="color: #e74c3c;">*</span></label><input id="ee" 
+                            name="email"
+                            type="email"
+                            placeholder="yourcompany@example.com"
+                            required
+                            pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                            maxlength="100"
+                            autocomplete="email"
+                            aria-required="true"
+                            aria-describedby="ee-error">
+                            <div class="err" id="ee-error" aria-live="polite"></div>
                         </div>
-                        <div class="field"><label for="et">Job title</label><input id="et">
-                            <div class="err"></div>
+                        <div class="field"><label for="et">Job title <span style="color: #e74c3c;">*</span></label><input id="et"
+                            name="title"
+                            type="text"
+                            placeholder="e.g., Junior Web Developer"
+                            required
+                            minlength="3"
+                            maxlength="150"
+                            aria-required="true"
+                            aria-describedby="et-error">
+                            <div class="err" id="et-error" aria-live="polite"></div>
                         </div>
-                        <div class="field"><label for="ey">Type</label><select id="ey">
+                        <div class="field"><label for="ey">Type <span style="color: #e74c3c;">*</span></label><select id="ey"
+                            name="type"
+                            required
+                            aria-required="true"
+                            aria-describedby="ey-error">
                                 <option value="">Choose…</option>
                                 <option>Full-time</option>
                                 <option>Part-time</option>
                                 <option>Internship</option>
                                 <option>Contract</option>
                             </select>
-                            <div class="err"></div>
+                            <div class="err" id="ey-error" aria-live="polite"></div>
                         </div>
-                        <div class="field"><label for="ed">Description</label><textarea id="ed" rows="4"></textarea>
-                            <div class="err"></div>
+                        <div class="field"><label for="ed">Description <span style="color: #e74c3c;">*</span></label><textarea id="ed" 
+                            name="description"
+                            rows="4"
+                            placeholder="Describe the role, responsibilities, and requirements..."
+                            required
+                            minlength="20"
+                            maxlength="2000"
+                            aria-required="true"
+                            aria-describedby="ed-error"></textarea>
+                            <div class="err" id="ed-error" aria-live="polite"></div>
                         </div>
                         <button class="btn" type="submit" style="margin-top:14px">Submit vacancy</button>
-                        <div class="ok" role="status"></div>
+                        <div class="ok" role="status" aria-live="polite"></div>
                     </form>
                 </div>
             </div>
@@ -109,6 +147,85 @@
         </div>
     </footer>
     <script src="js/main.js"></script>
+    <script>
+        // Enhanced employer form validation
+        (function() {
+            const form = document.getElementById('ef');
+            if (!form) return;
+
+            const fields = {
+                en: { el: document.getElementById('en'), name: 'company' },
+                ee: { el: document.getElementById('ee'), name: 'email' },
+                et: { el: document.getElementById('et'), name: 'title' },
+                ey: { el: document.getElementById('ey'), name: 'type' },
+                ed: { el: document.getElementById('ed'), name: 'description' }
+            };
+
+            // Validation rules
+            const validations = {
+                en: {
+                    fn: (val) => val.length >= 2 && val.length <= 100,
+                    msg: 'Company name must be between 2 and 100 characters'
+                },
+                ee: {
+                    fn: (val) => /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/.test(val),
+                    msg: 'Please enter a valid email address'
+                },
+                et: {
+                    fn: (val) => val.length >= 3 && val.length <= 150,
+                    msg: 'Job title must be between 3 and 150 characters'
+                },
+                ey: {
+                    fn: (val) => val !== '',
+                    msg: 'Please select a job type'
+                },
+                ed: {
+                    fn: (val) => val.length >= 20 && val.length <= 2000,
+                    msg: 'Description must be between 20 and 2000 characters'
+                }
+            };
+
+            // Real-time validation feedback
+            function validateField(fieldId) {
+                const field = fields[fieldId];
+                const input = field.el;
+                const val = input.value.trim();
+                const fieldDiv = input.closest('.field');
+                const errorDiv = fieldDiv.querySelector('.err');
+                const validation = validations[fieldId];
+                
+                const isValid = validation.fn(val);
+                fieldDiv.classList.toggle('bad', !isValid && val.length > 0);
+                errorDiv.textContent = (!isValid && val.length > 0) ? validation.msg : '';
+                
+                return isValid;
+            }
+
+            // Add blur event listeners
+            Object.keys(fields).forEach(fieldId => {
+                fields[fieldId].el.addEventListener('blur', () => validateField(fieldId));
+                
+                // Clear error on input
+                fields[fieldId].el.addEventListener('input', () => {
+                    const fieldDiv = fields[fieldId].el.closest('.field');
+                    if (fields[fieldId].el.value.length > 0) {
+                        fieldDiv.classList.remove('bad');
+                    }
+                });
+            });
+
+            // Character counter for description
+            fields.ed.el.addEventListener('input', () => {
+                const charCount = fields.ed.el.value.length;
+                const errorDiv = fields.ed.el.closest('.field').querySelector('.err');
+                
+                if (charCount > 0 && charCount < 2000 && !errorDiv.textContent.includes('must be between')) {
+                    errorDiv.textContent = `${charCount}/2000 characters`;
+                    errorDiv.style.color = charCount < 20 ? '#e74c3c' : '#7f8c8d';
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

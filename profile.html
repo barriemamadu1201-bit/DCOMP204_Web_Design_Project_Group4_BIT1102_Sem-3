@@ -50,7 +50,8 @@
                 <div class="card" id="sn">
                     <div id="done" class="ok" role="status">Your profile has been submitted. Employers can now find you
                         in the <a href="talent.html">talent directory</a>.</div>
-                    <form id="pf2" novalidate>
+                    <form id="pf2" action="https://formspree.io/f/xpprdlvz" method="POST" enctype="multipart/form-data" novalidate>
+                        <input type="hidden" name="_subject" value="New student profile submission from GradStart SL">
                         <ol class="steps">
                             <li>1. Personal</li>
                             <li>2. Education</li>
@@ -61,18 +62,42 @@
                         <p class="mute" id="pct" aria-live="polite"></p>
                         <fieldset>
                             <legend>Personal and contact details</legend>
-                            <div class="field"><label for="pn">Full name</label><input id="pn" autocomplete=name>
+                            <div class="field"><label for="pn">Full name <span style="color: #e74c3c;">*</span></label><input id="pn" 
+                                name="name"
+                                type="text"
+                                placeholder="Enter your full name"
+                                required
+                                minlength="2"
+                                maxlength="100"
+                                autocomplete="name"
+                                aria-required="true">
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="pe">Email</label><input id="pe" type="email"
-                                    autocomplete=email>
+                            <div class="field"><label for="pe">Email <span style="color: #e74c3c;">*</span></label><input id="pe" 
+                                name="email"
+                                type="email"
+                                placeholder="yourname@example.com"
+                                required
+                                pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                                maxlength="100"
+                                autocomplete="email"
+                                aria-required="true">
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="pp">Phone (+232…)</label><input id="pp" type="tel"
-                                    placeholder="+23276123456">
+                            <div class="field"><label for="pp">Phone (+232…) <span style="color: #e74c3c;">*</span></label><input id="pp" 
+                                name="phone"
+                                type="tel"
+                                placeholder="+23276123456"
+                                required
+                                pattern="\+232\d{8}"
+                                autocomplete="tel"
+                                aria-required="true">
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="pd">District</label><select id="pd">
+                            <div class="field"><label for="pd">District <span style="color: #e74c3c;">*</span></label><select id="pd"
+                                name="district"
+                                required
+                                aria-required="true">
                                     <option value="">Choose…</option>
                                     <option>Western Area Urban</option>
                                     <option>Western Area Rural</option>
@@ -88,14 +113,31 @@
                         </fieldset>
                         <fieldset>
                             <legend>Education and academic background</legend>
-                            <div class="field"><label for="pu">University or college</label><input id="pu">
+                            <div class="field"><label for="pu">University or college <span style="color: #e74c3c;">*</span></label><input id="pu"
+                                name="university"
+                                type="text"
+                                placeholder="e.g., Limkokwing University"
+                                required
+                                minlength="3"
+                                maxlength="150"
+                                aria-required="true">
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="pg">Programme (e.g. B.Sc. Computer Science)</label><input
-                                    id="pg">
+                            <div class="field"><label for="pg">Programme (e.g. B.Sc. Computer Science) <span style="color: #e74c3c;">*</span></label><input
+                                    id="pg"
+                                    name="programme"
+                                    type="text"
+                                    placeholder="e.g., B.Sc. Computer Science"
+                                    required
+                                    minlength="3"
+                                    maxlength="150"
+                                    aria-required="true">
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="pl">Level</label><select id="pl">
+                            <div class="field"><label for="pl">Level <span style="color: #e74c3c;">*</span></label><select id="pl"
+                                name="level"
+                                required
+                                aria-required="true">
                                     <option value="">Choose…</option>
                                     <option>Final-year student</option>
                                     <option>Year 1–3 student</option>
@@ -105,14 +147,24 @@
                                 <div class="err"></div>
                             </div>
                             <div class="field"><label for="pc">Class or GPA (e.g. Second Class Upper,
-                                    3.72)</label><input id="pc">
+                                    3.72) <span style="color: #e74c3c;">*</span></label><input id="pc"
+                                name="class_gpa"
+                                type="text"
+                                placeholder="e.g., Second Class Upper or 3.72"
+                                required
+                                minlength="2"
+                                maxlength="50"
+                                aria-required="true">
                                 <div class="err"></div>
                             </div>
                         </fieldset>
                         <fieldset>
                             <legend>Skills, capstone project and CV</legend>
-                            <div class="field"><label for="ps">Skills (up to 10)</label>
-                                <div class="addrow"><input id="ps" placeholder="Type a skill and press Enter"><button
+                            <div class="field"><label for="ps">Skills (up to 10) <span style="color: #e74c3c;">*</span></label>
+                                <div class="addrow"><input id="ps" 
+                                    type="text"
+                                    placeholder="Type a skill and press Enter"
+                                    maxlength="50"><button
                                         class="btn sm" type="button" id="addsk">Add</button></div>
                                 <div class="chips" id="chips" aria-live="polite"></div><small class="mute"
                                     id="skn"></small>
@@ -121,16 +173,34 @@
                                         type="button">Data Entry</button><button type="button">Figma</button></div>
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="pt">Final-year capstone project title</label><input id="pt">
+                            <div class="field"><label for="pt">Final-year capstone project title <span style="color: #e74c3c;">*</span></label><input id="pt"
+                                name="project_title"
+                                type="text"
+                                placeholder="Enter your project title"
+                                required
+                                minlength="3"
+                                maxlength="200"
+                                aria-required="true">
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="pa">Project abstract</label><textarea id="pa" rows="4"
-                                    maxlength="1000"></textarea>
+                            <div class="field"><label for="pa">Project abstract <span style="color: #e74c3c;">*</span></label><textarea id="pa" 
+                                name="project_abstract"
+                                rows="4"
+                                placeholder="Describe your capstone project..."
+                                required
+                                minlength="30"
+                                maxlength="1000"
+                                aria-required="true"></textarea>
                                 <div class="count" id="ac">0 / 1,000</div>
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="pf">CV (PDF or Word, max 5 MB)</label>
-                                <div class="cvbox"><input id="pf" type="file" accept=".pdf,.doc,.docx"><span id="cvn">No
+                            <div class="field"><label for="pf">CV (PDF or Word, max 5 MB) <span style="color: #e74c3c;">*</span></label>
+                                <div class="cvbox"><input id="pf" 
+                                    name="cv"
+                                    type="file" 
+                                    accept=".pdf,.doc,.docx"
+                                    required
+                                    aria-required="true"><span id="cvn">No
                                         file chosen</span><button type="button" class="btn ghost sm" id="pv2">Preview
                                         CV</button></div>
                                 <div class="err"></div>
@@ -138,17 +208,27 @@
                         </fieldset>
                         <fieldset>
                             <legend>Career intentions</legend>
-                            <div class="field"><label>Looking for</label>
-                                <div class="radios"><label><input type="radio" name="pty" checked>
-                                        Job</label><label><input type="radio" name="pty">
-                                        Internship</label><label><input type="radio" name="pty"> Traineeship</label>
+                            <div class="field"><label>Looking for <span style="color: #e74c3c;">*</span></label>
+                                <div class="radios"><label><input type="radio" name="pty" value="Job" checked>
+                                        Job</label><label><input type="radio" name="pty" value="Internship">
+                                        Internship</label><label><input type="radio" name="pty" value="Traineeship"> Traineeship</label>
                                 </div>
                             </div>
-                            <div class="field"><label for="pr">Role you want (e.g. Junior Web Developer)</label><input
-                                    id="pr">
+                            <div class="field"><label for="pr">Role you want (e.g. Junior Web Developer) <span style="color: #e74c3c;">*</span></label><input
+                                    id="pr"
+                                    name="desired_role"
+                                    type="text"
+                                    placeholder="e.g., Junior Web Developer"
+                                    required
+                                    minlength="3"
+                                    maxlength="150"
+                                    aria-required="true">
                                 <div class="err"></div>
                             </div>
-                            <div class="field"><label for="pv">Availability</label><select id="pv">
+                            <div class="field"><label for="pv">Availability <span style="color: #e74c3c;">*</span></label><select id="pv"
+                                name="availability"
+                                required
+                                aria-required="true">
                                     <option value="">Choose…</option>
                                     <option>Immediately</option>
                                     <option>Within 1 month</option>

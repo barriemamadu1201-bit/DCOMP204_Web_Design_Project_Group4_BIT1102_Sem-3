@@ -1,11 +1,96 @@
 (function () {
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const TO = "barriemamadu015@gmail.com", P = document.body.dataset.page;
-    const FORMSPREE = "https://formspree.io/f/mwlojoyo";
+    const FORMSPREE = "https://formspree.io/f/xpprdlvz";
     /* ---------- shared header and footer ---------- */
     let U = null; try { U = JSON.parse(localStorage.getItem("gs_user") || "null") } catch (e) { }
     const NAV = [["index", "Home"], ["jobs", "Opportunities"], ["services", "Services"], ["resources", "Resources"], ["about", "About"], ["contact", "Contact"], ["saved", "Saved"]];
-    const acct = $("#acct"); if (acct) acct.innerHTML = U ? `<a href="profile.html">Hi, ${String(U.name).replace(/[<>&"']/g, "").split(" ")[0]}</a><button class="ic" id="logout">Log out</button>` : `<a href="login.html"${P == "login" ? ' aria-current="page"' : ""}>Log in</a><a class="btn" href="login.html#register">Join free</a>`;
+    
+    // Function to get user initials
+    function getInitials(name) {
+        if (!name) return "U";
+        const parts = name.trim().split(" ");
+        if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+        return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+    }
+    
+    // Build account menu
+    const acct = $("#acct"); 
+    if (acct) {
+        if (U) {
+            const initials = getInitials(U.name);
+            const firstName = String(U.name).replace(/[<>&"']/g, "").split(" ")[0];
+            acct.innerHTML = `
+                <div class="user-menu">
+                    <button class="user-avatar" id="userBtn" aria-label="User menu" aria-expanded="false">
+                        <span class="avatar-circle">${initials}</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown" hidden>
+                        <div class="user-info">
+                            <strong>${String(U.name).replace(/[<>&"']/g, "")}</strong>
+                            <small>${String(U.email || "").replace(/[<>&"']/g, "")}</small>
+                        </div>
+                        <hr>
+                        <a href="profile.html">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            My Profile
+                        </a>
+                        <a href="saved.html">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            Saved Jobs
+                        </a>
+                        <hr>
+                        <button id="logout" type="button">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            Log Out
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Handle dropdown toggle
+            const userBtn = $("#userBtn");
+            const dropdown = $("#userDropdown");
+            
+            if (userBtn && dropdown) {
+                userBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    const isOpen = !dropdown.hidden;
+                    dropdown.hidden = isOpen;
+                    userBtn.setAttribute("aria-expanded", !isOpen);
+                };
+                
+                // Close dropdown when clicking outside
+                document.addEventListener("click", (e) => {
+                    if (!dropdown.hidden && !e.target.closest(".user-menu")) {
+                        dropdown.hidden = true;
+                        userBtn.setAttribute("aria-expanded", "false");
+                    }
+                });
+                
+                // Close dropdown on escape key
+                document.addEventListener("keydown", (e) => {
+                    if (e.key === "Escape" && !dropdown.hidden) {
+                        dropdown.hidden = true;
+                        userBtn.setAttribute("aria-expanded", "false");
+                        userBtn.focus();
+                    }
+                });
+            }
+        } else {
+            acct.innerHTML = `<a href="login.html"${P == "login" ? ' aria-current="page"' : ""}>Log in</a><a class="btn" href="login.html#register">Join free</a>`;
+        }
+    }
+    
     const lo = $("#logout"); if (lo) lo.onclick = () => { try { localStorage.removeItem("gs_user") } catch (e) { } location.href = "index.html" };
     $("#menu").onclick = () => { const o = $("#nav").classList.toggle("open"); $("#menu").setAttribute("aria-expanded", o) };
     /* ---------- dark mode ---------- */
@@ -64,7 +149,7 @@
     function validate(rules) { let ok = true; rules.forEach(([id, test, msg]) => { const el = $(id), f = el.closest(".field"), good = test(el.value.trim(), el); f.classList.toggle("bad", !good); f.querySelector(".err").textContent = good ? "" : msg; if (!good) ok = false }); return ok }
     async function mail(form, subject, data) {
         const ok = $(".ok", form), btn = $("button[type=submit]", form), old = btn.textContent; btn.disabled = true; btn.textContent = "Sending…"; ok.style.display = "none";
-        /* sends the message to Formspree (https://formspree.io/f/mwlojoyo) */
+        /* sends the message to Formspree (https://formspree.io/f/xpprdlvz) */
         try { const r = await fetch(FORMSPREE, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...data, _subject: subject, _replyto: data.email }) }); if (!r.ok) throw 0; ok.textContent = "Thank you! Your message has been sent."; form.reset() }
         catch (x) { location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(Object.entries(data).map(([k, v]) => k + ": " + v).join("\n")); ok.textContent = "Your email app has opened with the message ready. Press send to deliver it." }
         ok.style.display = "block"; btn.disabled = false; btn.textContent = old

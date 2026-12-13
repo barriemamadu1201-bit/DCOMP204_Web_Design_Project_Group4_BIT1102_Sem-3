@@ -15,8 +15,49 @@
     function live() { $("#vn").textContent = $("#pn").value || "Your name"; $("#vd").textContent = $("#pg").value || "Your programme"; $("#vu").textContent = $("#pu").value || "Your university"; $("#vk").innerHTML = skills.map(s => `<span class="tag">${s}</span>`).join("") || '<span class="mute">Skills appear here</span>'; $("#vr").textContent = $("#pr").value || "Role you are looking for"; $("#ac").textContent = $("#pa").value.length + " / 1,000" }
     $("#next").onclick = () => {
         if (!validate(cur)) return; if (cur < 3) { show(cur + 1, 1); return }
-        try { localStorage.setItem("gs_profile", JSON.stringify({ name: $("#pn").value, skills })); localStorage.removeItem("gs_draft") } catch (e) { }
-        $("#pf2").style.display = "none"; $("#done").style.display = "block"; $("#done").scrollIntoView({ behavior: "smooth" })
+        
+        // Submit to Formspree
+        const form = $("#pf2");
+        const formData = new FormData(form);
+        
+        // Add skills as a comma-separated list
+        formData.append("skills", skills.join(", "));
+        
+        // Add radio button value
+        const lookingFor = form.querySelector('input[name="pty"]:checked');
+        if (lookingFor) {
+            formData.set("pty", lookingFor.value);
+        }
+        
+        // Submit via fetch
+        const btn = $("#next");
+        const oldText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "Submitting...";
+        
+        fetch(form.action, {
+            method: "POST",
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).then(response => {
+            if (response.ok) {
+                try { 
+                    localStorage.setItem("gs_profile", JSON.stringify({ name: $("#pn").value, skills })); 
+                    localStorage.removeItem("gs_draft") 
+                } catch (e) { }
+                $("#pf2").style.display = "none"; 
+                $("#done").style.display = "block"; 
+                $("#done").scrollIntoView({ behavior: "smooth" });
+            } else {
+                throw new Error("Submission failed");
+            }
+        }).catch(error => {
+            alert("There was an error submitting your profile. Please try again.");
+            btn.disabled = false;
+            btn.textContent = oldText;
+        });
     };
     $("#back").onclick = () => show(cur - 1, 1);
     $("#addsk").onclick = () => addSkill($("#ps").value);
