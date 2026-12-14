@@ -147,24 +147,45 @@
     $$("[data-n]").forEach(el => { const n = +el.dataset.n, step = Math.ceil(n / 50); let c = 0; const iv = setInterval(() => { c = Math.min(n, c + step); el.textContent = c.toLocaleString(); if (c >= n) clearInterval(iv) }, 25) });
     /* ---------- forms: validation + email ---------- */
     function validate(rules) { let ok = true; rules.forEach(([id, test, msg]) => { const el = $(id), f = el.closest(".field"), good = test(el.value.trim(), el); f.classList.toggle("bad", !good); f.querySelector(".err").textContent = good ? "" : msg; if (!good) ok = false }); return ok }
-    async function mail(form, subject, data) {
+    async function mail(form, subject, data, redirectType) {
         const ok = $(".ok", form), btn = $("button[type=submit]", form), old = btn.textContent; btn.disabled = true; btn.textContent = "Sending…"; ok.style.display = "none";
         /* sends the message to Formspree (https://formspree.io/f/xpprdlvz) */
-        try { const r = await fetch(FORMSPREE, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ ...data, _subject: subject, _replyto: data.email }) }); if (!r.ok) throw 0; ok.textContent = "Thank you! Your message has been sent."; form.reset() }
-        catch (x) { location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(Object.entries(data).map(([k, v]) => k + ": " + v).join("\n")); ok.textContent = "Your email app has opened with the message ready. Press send to deliver it." }
-        ok.style.display = "block"; btn.disabled = false; btn.textContent = old
+        try { 
+            const r = await fetch(FORMSPREE, { 
+                method: "POST", 
+                headers: { "Content-Type": "application/json", Accept: "application/json" }, 
+                body: JSON.stringify({ ...data, _subject: subject, _replyto: data.email }) 
+            }); 
+            if (!r.ok) throw 0; 
+            
+            // Redirect to custom success page instead of showing inline message
+            const params = new URLSearchParams({
+                type: redirectType || 'general',
+                name: data.name || '',
+                email: data.email || ''
+            });
+            window.location.href = `success.html?${params.toString()}`;
+        }
+        catch (x) { 
+            // Fallback to mailto if Formspree fails
+            location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(Object.entries(data).map(([k, v]) => k + ": " + v).join("\n")); 
+            ok.textContent = "Your email app has opened with the message ready. Press send to deliver it.";
+            ok.style.display = "block"; 
+            btn.disabled = false; 
+            btn.textContent = old;
+        }
     }
     const em = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), nm = [["#cn", v => v.length >= 2, "Please enter your name."]];
     const cf = $("#cf"); if (cf) { const pm = new URLSearchParams(location.search).get("msg"); if (pm) $("#cm").value = pm }
     if (cf) cf.addEventListener("submit", e => {
         e.preventDefault();
         if (validate([["#cn", v => v.length >= 2, "Please enter your name."], ["#ce", em, "Enter a valid email address."], ["#cm", v => v.length >= 10, "Message must be at least 10 characters."]]))
-            mail(cf, "GradStart SL message from " + $("#cn").value.trim(), { name: $("#cn").value.trim(), email: $("#ce").value.trim(), message: $("#cm").value.trim() })
+            mail(cf, "GradStart SL message from " + $("#cn").value.trim(), { name: $("#cn").value.trim(), email: $("#ce").value.trim(), message: $("#cm").value.trim() }, 'contact')
     });
     const ef = $("#ef"); if (ef) ef.addEventListener("submit", e => {
         e.preventDefault();
         if (validate([["#en", v => v.length >= 2, "Enter the company name."], ["#ee", em, "Enter a valid email address."], ["#et", v => v.length >= 3, "Enter the job title."], ["#ey", v => v != "", "Choose a type."], ["#ed", v => v.length >= 20, "Describe the role (20+ characters)."]]))
-            mail(ef, "Employer job post: " + $("#et").value.trim(), { company: $("#en").value.trim(), email: $("#ee").value.trim(), title: $("#et").value.trim(), type: $("#ey").value, description: $("#ed").value.trim() })
+            mail(ef, "Employer job post: " + $("#et").value.trim(), { company: $("#en").value.trim(), email: $("#ee").value.trim(), title: $("#et").value.trim(), type: $("#ey").value, description: $("#ed").value.trim() }, 'employer')
     });
 
     /* ---------- login / register (animated, demo only) ---------- */

@@ -29,6 +29,10 @@
             formData.set("pty", lookingFor.value);
         }
         
+        // Get user data for redirect
+        const userName = $("#pn").value.trim();
+        const userEmail = $("#pe").value.trim();
+        
         // Submit via fetch
         const btn = $("#next");
         const oldText = btn.textContent;
@@ -44,12 +48,17 @@
         }).then(response => {
             if (response.ok) {
                 try { 
-                    localStorage.setItem("gs_profile", JSON.stringify({ name: $("#pn").value, skills })); 
+                    localStorage.setItem("gs_profile", JSON.stringify({ name: userName, skills })); 
                     localStorage.removeItem("gs_draft") 
                 } catch (e) { }
-                $("#pf2").style.display = "none"; 
-                $("#done").style.display = "block"; 
-                $("#done").scrollIntoView({ behavior: "smooth" });
+                
+                // Redirect to custom success page
+                const params = new URLSearchParams({
+                    type: 'profile',
+                    name: userName,
+                    email: userEmail
+                });
+                window.location.href = `success.html?${params.toString()}`;
             } else {
                 throw new Error("Submission failed");
             }

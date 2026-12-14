@@ -12,146 +12,28 @@
     margin-bottom: 36px
 }
 
-/* Enhanced Team Member Profiles */
-.team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 24px;
-    margin-top: 32px;
-}
-
-.card.team {
-    text-align: left;
-    padding: 0;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card.team:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(8, 44, 84, 0.18);
-}
-
-.team-photo {
-    background: linear-gradient(135deg, rgba(11, 61, 115, 0.08), rgba(127, 180, 240, 0.08));
-    padding: 32px 24px 24px;
-    text-align: center;
+.team {
+    text-align: center
 }
 
 .avatar {
-    width: 100px;
-    height: 100px;
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
-    margin: 0 auto;
+    margin: 0 auto 10px;
     display: grid;
     place-items: center;
-    background: linear-gradient(135deg, var(--blue), var(--pri));
-    color: white;
-    font: 800 2rem "Bricolage Grotesque", sans-serif;
-    box-shadow: 0 4px 16px rgba(11, 61, 115, 0.25);
-    transition: transform 0.3s ease;
-}
-
-.card.team:hover .avatar {
-    transform: scale(1.05);
-}
-
-.team-info {
-    padding: 24px;
-}
-
-.team-info h3 {
-    margin: 0 0 4px;
-    font-size: 1.25rem;
-    color: var(--ink);
-    font-weight: 700;
-}
-
-.team-info .role {
-    color: var(--blue);
-    font-weight: 600;
-    font-size: 0.9rem;
-    margin: 0 0 12px;
-}
-
-.team-info .bio {
-    color: var(--mute);
-    font-size: 0.9rem;
-    line-height: 1.6;
-    margin: 0 0 16px;
-}
-
-/* Social Links */
-.social-links {
-    display: flex;
-    gap: 12px;
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-}
-
-.social-links a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
-    background: var(--hover);
-    color: var(--ink);
-    transition: all 0.2s ease;
-    text-decoration: none;
-}
-
-.social-links a:hover {
-    background: var(--blue);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(11, 61, 115, 0.2);
-}
-
-.social-links a svg {
-    width: 20px;
-    height: 20px;
+    background: var(--pri);
+    color: var(--onpri);
+    font: 800 1.8rem "Bricolage Grotesque", sans-serif
 }
 
 .about-grid .card {
     border-top: 5px solid var(--pri)
 }
 
-/* Responsive adjustments */
-@media(max-width:768px) {
-    .team-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    
-    .team-info h3 {
-        font-size: 1.1rem;
-    }
-}
-
 @media(max-width:480px) {
     .banner {
         aspect-ratio: 16/9
-    }
-    
-    .team-photo {
-        padding: 24px 16px 16px;
-    }
-    
-    .avatar {
-        width: 80px;
-        height: 80px;
-        font-size: 1.6rem;
-    }
-    
-    .team-info {
-        padding: 20px 16px;
-    }
-    
-    .social-links a {
-        width: 36px;
-        height: 36px;
     }
 }
