@@ -113,13 +113,7 @@ All pages at 1280 px. Each page is also designed in dark mode.
 
 Few pages at 390 px, with a hamburger menu and single-column layouts.
 **HOME**
-<img width="423" height="3670" alt="home" src="https://github.com/user-attachments/assets/ccabd3db-1e33-4921-9dc7-56a0fd7d0732" />**Opportunities*<img width="423" height="3085" alt="opportunities" src="https://github.com/user-attachments/assets/ce7e2d46-4b3e-4259-b35b-dae3e213c381" /> **Talent* <img width="423" height="3945" alt="talent" src="https://github.com/user-attachments/assets/a60b1d4e-22c2-4b83-acbc-82c1df9bd6a4" />
-
-**Student Profile**
-<img width="423" height="1574" alt="student-profile" src="https://github.com/user-attachments/assets/d13a46d7-232f-4160-a64f-a67198ce7f6a" /> **Contact** <img width="423" height="1397" alt="contact" src="https://github.com/user-attachments/assets/26c6a60b-0f1e-4edf-bcd7-a4e29dd62f5e" />
-
-
-
+<img width="423" height="3670" alt="home" src="https://github.com/user-attachments/assets/ccabd3db-1e33-4921-9dc7-56a0fd7d0732" />
 
 ## Features
 
@@ -159,6 +153,10 @@ Both typefaces are loaded from Google Fonts with system fallbacks. Text is set i
 - **Layout:** 1120 px container, 22 px grid gap, 14 px card radius
 - **Themes:** light and dark, driven by CSS custom properties
 - **Accessibility:** semantic HTML, visible focus states, `prefers-reduced-motion` support
+<img width="959" height="469" alt="image" src="https://github.com/user-attachments/assets/a4f41d4a-f1f4-4803-b611-5442dd39dedf" />
+<img width="959" height="469" alt="image" src="https://github.com/user-attachments/assets/6b61be75-6f09-4581-9451-8e2a6de6a456" />
+<img width="959" height="469" alt="image" src="https://github.com/user-attachments/assets/81dda3b7-538e-46b6-86c8-cab1a82517a6" />
+
 
 ## Running locally
 
@@ -173,7 +171,6 @@ Both typefaces are loaded from Google Fonts with system fallbacks. Text is set i
 Functional testing of the live site was completed on 11 December 2026 and all tests passed: login and forms, account validation, navigation, 404 page, mobile menu, mobile layout, images, contact form, search and filters, saving, pop-ups, profile wizard and theme toggle.
 
 ## Deployment
-
 The repository is connected to Vercel, which publishes the site at https://gradstart-topaz.vercel.app.
 
 ## Team — Group 4, BIT1102
