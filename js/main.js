@@ -1,7 +1,7 @@
 (function () {
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const TO = "barriemamadu015@gmail.com", P = document.body.dataset.page;
-    const FORMSPREE = "https://formspree.io/f/mwlojoyo";
+    const FORMSPREE = "https://formspree.io/f/xpprdlvz";
     /* ---------- shared header and footer ---------- */
     let U = null; try { U = JSON.parse(localStorage.getItem("gs_user") || "null") } catch (e) { }
     const NAV = [["index", "Home"], ["jobs", "Opportunities"], ["services", "Services"], ["resources", "Resources"], ["about", "About"], ["contact", "Contact"], ["saved", "Saved"]];
