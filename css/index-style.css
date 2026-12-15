@@ -109,9 +109,15 @@
 }
 
 @media(max-width:480px) {
+    .hero .row {
+        flex-direction: column;
+    }
+    
     .hero .row .btn {
-        flex: 1;
-        text-align: center
+        width: 100%;
+        text-align: center;
+        padding: 10px 20px;
+        font-size: 0.95rem;
     }
 
     .stat b {
