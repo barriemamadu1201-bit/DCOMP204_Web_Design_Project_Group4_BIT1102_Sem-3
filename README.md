@@ -8,10 +8,13 @@ Built by **Group 4 · BIT1102** as the Final Project for **DCOMP 204 Web Design*
 
 **Live website**
 https://gradstart-topaz.vercel.app 
+
 **Figma design file** 
 https://www.figma.com/design/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=0-1&p=f&t=uOWbR5b9S7C9EHjS-0 
-**Desktop prototype** 
+
+**Desktop prototype**
 https://www.figma.com/proto/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=3629-8730&p=f&t=uOWbR5b9S7C9EHjS-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3629%3A6290&show-proto-sidebar=1 
+
 **Mobile prototype** 
 https://www.figma.com/proto/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=5388-1266&t=uOWbR5b9S7C9EHjS-0&scaling=scale-down&content-scaling=fixed&page-id=3313%3A3&starting-point-node-id=5388%3A1266 |
 
@@ -84,10 +87,22 @@ All pages at 1280 px. Each page is also designed in dark mode.
 <img width="910" height="1802" alt="services" src="https://github.com/user-attachments/assets/a314186b-5c12-4972-8e74-d1a768a6adc2" />
 
 **Resources**
+<img width="1084" height="1959" alt="resources" src="https://github.com/user-attachments/assets/434942eb-4671-4f22-8ff1-9a62c45463f2" />
+
 **About**
+<img width="965" height="1572" alt="about" src="https://github.com/user-attachments/assets/e835efe7-364a-4708-8edb-c2fe4d5506e1" />
+
 **Contact**
+<img width="1059" height="1423" alt="contact" src="https://github.com/user-attachments/assets/5e79b162-5721-48fb-9727-0652e784ee4f" />
+
 **Log in**
+<img width="1045" height="1295" alt="login" src="https://github.com/user-attachments/assets/6e350ab3-3342-42d8-b3c7-fe55a8b6bdae" />
+
+<img width="946" height="1314" alt="create-account" src="https://github.com/user-attachments/assets/9b3538aa-1927-4c9f-b11c-11cacb3d1a21" />
+
+
 **404**
+<img width="1024" height="1098" alt="404" src="https://github.com/user-attachments/assets/13dd5797-349c-4c1a-adee-f4e293cc1d27" />
 
 
 ## Mobile screens
