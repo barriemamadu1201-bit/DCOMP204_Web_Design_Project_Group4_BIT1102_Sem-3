@@ -169,6 +169,12 @@ Functional testing of the live site was completed on 11 December 2026 and all te
 ## Deployment
 The repository is connected to Vercel, which publishes the site at https://gradstart-topaz.vercel.app.
 
+##QRCODE
+GitHub repository
+github.com/barriemamadu1201-bit/DCOMP204_Web_Design_Project_Group4_BIT1102_Sem-3
+<img width="352" height="544" alt="image" src="https://github.com/user-attachments/assets/0992db2d-798b-4c95-bb66-fd6897ab52bb" />
+
+
 ## Team — Group 4, BIT1102
 
 - Mamadu Barrie
