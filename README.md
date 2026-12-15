@@ -170,10 +170,18 @@ Functional testing of the live site was completed on 11 December 2026 and all te
 The repository is connected to Vercel, which publishes the site at https://gradstart-topaz.vercel.app.
 
 ##QRCODE
+
 GitHub repository
 github.com/barriemamadu1201-bit/DCOMP204_Web_Design_Project_Group4_BIT1102_Sem-3
 <img width="352" height="544" alt="image" src="https://github.com/user-attachments/assets/0992db2d-798b-4c95-bb66-fd6897ab52bb" />
 
+Live website (Vercel)
+gradstart-topaz.vercel.app
+<img width="328" height="521" alt="image" src="https://github.com/user-attachments/assets/c5edadb5-e570-42c2-b355-ec3900b85d54" />
+
+Figma design file
+figma.com/design/rxEJLJ8wnRxiYALZwScwkl
+<img width="295" height="546" alt="image" src="https://github.com/user-attachments/assets/a65182f2-ede5-4d69-aaaf-0b449a1f2cb2" />
 
 ## Team — Group 4, BIT1102
 
