@@ -65,32 +65,30 @@ The structure of the site was planned before any screens were designed.
 
 All pages at 1280 px. Each page is also designed in dark mode.
 
-<table>
-<tr>
-<td align="center"><img src="images/desktop/home.jpg" width="420" alt="Home"><br><sub><b>Home</b></sub></td>
-<td align="center"><img src="images/desktop/opportunities.jpg" width="420" alt="Opportunities"><br><sub><b>Opportunities</b></sub></td>
-</tr>
-<tr>
-<td align="center"><img src="images/desktop/talent.jpg" width="420" alt="Talent"><br><sub><b>Talent</b></sub></td>
-<td align="center"><img src="images/desktop/student-profile.jpg" width="420" alt="Student Profile"><br><sub><b>Student Profile</b></sub></td>
-</tr>
-<tr>
-<td align="center"><img src="images/desktop/saved.jpg" width="420" alt="Saved"><br><sub><b>Saved</b></sub></td>
-<td align="center"><img src="images/desktop/services.jpg" width="420" alt="Services"><br><sub><b>Services</b></sub></td>
-</tr>
-<tr>
-<td align="center"><img src="images/desktop/resources.jpg" width="420" alt="Resources"><br><sub><b>Resources</b></sub></td>
-<td align="center"><img src="images/desktop/about.jpg" width="420" alt="About"><br><sub><b>About</b></sub></td>
-</tr>
-<tr>
-<td align="center"><img src="images/desktop/contact.jpg" width="420" alt="Contact"><br><sub><b>Contact</b></sub></td>
-<td align="center"><img src="images/desktop/login.jpg" width="420" alt="Log in"><br><sub><b>Log in</b></sub></td>
-</tr>
-<tr>
-<td align="center"><img src="images/desktop/create-account.jpg" width="420" alt="Create account"><br><sub><b>Create account</b></sub></td>
-<td align="center"><img src="images/desktop/404.jpg" width="420" alt="404"><br><sub><b>404</b></sub></td>
-</tr>
-</table>
+**HOME**
+<img width="1107" height="2470" alt="home" src="https://github.com/user-attachments/assets/0928aecc-93b9-4a80-a56f-ed2cd663af35" />
+
+**Opportunities**
+<img width="1071" height="1633" alt="opportunities" src="https://github.com/user-attachments/assets/4b356387-8086-438e-aa5f-071cbbcf96fd" />
+
+**Talent**
+<img width="980" height="2259" alt="talent" src="https://github.com/user-attachments/assets/3119958d-23d2-473d-ada4-3c55cac87285" />
+
+**Student Profile**
+<img width="963" height="1025" alt="student-profile" src="https://github.com/user-attachments/assets/3ee7a1e0-5ceb-4379-bb6b-27096135e87e" />
+
+**Saved**
+<img width="1060" height="1098" alt="saved" src="https://github.com/user-attachments/assets/22c2d23c-4691-4348-9222-4319abb03d1f" />
+
+**Services**
+<img width="910" height="1802" alt="services" src="https://github.com/user-attachments/assets/a314186b-5c12-4972-8e74-d1a768a6adc2" />
+
+**Resources**
+**About**
+**Contact**
+**Log in**
+**404**
+
 
 ## Mobile screens
 
