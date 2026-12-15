@@ -6,12 +6,14 @@ GradStart SL is a responsive graduate jobs, internships and talent portal for Si
 
 Built by **Group 4 · BIT1102** as the Final Project for **DCOMP 204 Web Design** (Semester 3) at Limkokwing University of Creative Technology, Sierra Leone.
 
-| | |
-|---|---|
-| **Live website** | https://gradstart-topaz.vercel.app |
-| **Figma design file** | https://www.figma.com/design/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=0-1&p=f&t=uOWbR5b9S7C9EHjS-0 |
-| **Desktop prototype** | https://www.figma.com/proto/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=3629-8730&p=f&t=uOWbR5b9S7C9EHjS-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3629%3A6290&show-proto-sidebar=1 |
-| **Mobile prototype** | https://www.figma.com/proto/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=5388-1266&t=uOWbR5b9S7C9EHjS-0&scaling=scale-down&content-scaling=fixed&page-id=3313%3A3&starting-point-node-id=5388%3A1266 |
+**Live website**
+https://gradstart-topaz.vercel.app 
+**Figma design file** 
+https://www.figma.com/design/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=0-1&p=f&t=uOWbR5b9S7C9EHjS-0 
+**Desktop prototype** 
+https://www.figma.com/proto/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=3629-8730&p=f&t=uOWbR5b9S7C9EHjS-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3629%3A6290&show-proto-sidebar=1 
+**Mobile prototype** 
+https://www.figma.com/proto/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=5388-1266&t=uOWbR5b9S7C9EHjS-0&scaling=scale-down&content-scaling=fixed&page-id=3313%3A3&starting-point-node-id=5388%3A1266 |
 
 ## The problem
 
@@ -48,16 +50,16 @@ One trusted, easy-to-use portal where graduates discover, save and apply for opp
 The structure of the site was planned before any screens were designed.
 
 ### Sitemap
-![GradStart SL sitemap](images/information-architecture/sitemap.png)
+<img width="1284" height="965" alt="GradStart SL — Sitemap Diagram" src="https://github.com/user-attachments/assets/8f65ea1d-6d85-4e75-a25e-16818ea3f4fa" />
 
 ### Website structure
-![GradStart SL website structure](images/information-architecture/website-structure.png)
+<img width="1284" height="884" alt="GradStart SL — Website Structure Diagram" src="https://github.com/user-attachments/assets/f58c67d7-2fdb-496b-9b75-0bf03c0ae005" />
 
 ### Navigation architecture
-![GradStart SL navigation architecture](images/information-architecture/navigation-architecture.png)
+<img width="1284" height="898" alt="GradStart SL — Navigation Architecture Diagram" src="https://github.com/user-attachments/assets/2c311a19-4678-499f-b677-93a8d0b23b95" />
 
 ### Core user flows
-![GradStart SL core user flows](images/information-architecture/user-flows.png)
+<img width="1284" height="896" alt="GradStart SL — User Flows Diagram" src="https://github.com/user-attachments/assets/27b68f3f-4d28-49a5-ac98-75221493c6c0" />
 
 ## Desktop screens
 
