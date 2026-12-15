@@ -7,15 +7,19 @@ GradStart SL is a responsive graduate jobs, internships and talent portal for Si
 Built by **Group 4 · BIT1102** as the Final Project for **DCOMP 204 Web Design** (Semester 3) at Limkokwing University of Creative Technology, Sierra Leone.
 
 **Live website**
+
 https://gradstart-topaz.vercel.app 
 
 **Figma design file** 
+
 https://www.figma.com/design/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=0-1&p=f&t=uOWbR5b9S7C9EHjS-0 
 
 **Desktop prototype**
+
 https://www.figma.com/proto/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=3629-8730&p=f&t=uOWbR5b9S7C9EHjS-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3629%3A6290&show-proto-sidebar=1 
 
 **Mobile prototype** 
+
 https://www.figma.com/proto/rxEJLJ8wnRxiYALZwScwkl/Mamadu-Barrie-s-team-library--Copy-?node-id=5388-1266&t=uOWbR5b9S7C9EHjS-0&scaling=scale-down&content-scaling=fixed&page-id=3313%3A3&starting-point-node-id=5388%3A1266 |
 
 ## The problem
@@ -107,28 +111,24 @@ All pages at 1280 px. Each page is also designed in dark mode.
 
 ## Mobile screens
 
-All pages at 390 px, with a hamburger menu and single-column layouts.
+Few pages at 390 px, with a hamburger menu and single-column layouts.
+**HOME**
+<img width="423" height="3670" alt="home" src="https://github.com/user-attachments/assets/ccabd3db-1e33-4921-9dc7-56a0fd7d0732" />
 
-<table>
-<tr>
-<td align="center"><img src="images/mobile/home.jpg" width="200" alt="Home"><br><sub><b>Home</b></sub></td>
-<td align="center"><img src="images/mobile/opportunities.jpg" width="200" alt="Opportunities"><br><sub><b>Opportunities</b></sub></td>
-<td align="center"><img src="images/mobile/talent.jpg" width="200" alt="Talent"><br><sub><b>Talent</b></sub></td>
-<td align="center"><img src="images/mobile/student-profile.jpg" width="200" alt="Student Profile"><br><sub><b>Student Profile</b></sub></td>
-</tr>
-<tr>
-<td align="center"><img src="images/mobile/saved.jpg" width="200" alt="Saved"><br><sub><b>Saved</b></sub></td>
-<td align="center"><img src="images/mobile/services.jpg" width="200" alt="Services"><br><sub><b>Services</b></sub></td>
-<td align="center"><img src="images/mobile/resources.jpg" width="200" alt="Resources"><br><sub><b>Resources</b></sub></td>
-<td align="center"><img src="images/mobile/about.jpg" width="200" alt="About"><br><sub><b>About</b></sub></td>
-</tr>
-<tr>
-<td align="center"><img src="images/mobile/contact.jpg" width="200" alt="Contact"><br><sub><b>Contact</b></sub></td>
-<td align="center"><img src="images/mobile/login.jpg" width="200" alt="Log in"><br><sub><b>Log in</b></sub></td>
-<td align="center"><img src="images/mobile/create-account.jpg" width="200" alt="Create account"><br><sub><b>Create account</b></sub></td>
-<td align="center"><img src="images/mobile/404.jpg" width="200" alt="404"><br><sub><b>404</b></sub></td>
-</tr>
-</table>
+**Opportunities**
+<img width="423" height="3085" alt="opportunities" src="https://github.com/user-attachments/assets/ce7e2d46-4b3e-4259-b35b-dae3e213c381" />
+
+**Talent**
+<img width="423" height="3945" alt="talent" src="https://github.com/user-attachments/assets/a60b1d4e-22c2-4b83-acbc-82c1df9bd6a4" />
+
+**Student Profile**
+<img width="423" height="1574" alt="student-profile" src="https://github.com/user-attachments/assets/d13a46d7-232f-4160-a64f-a67198ce7f6a" />
+
+**Contact**
+<img width="423" height="1397" alt="contact" src="https://github.com/user-attachments/assets/26c6a60b-0f1e-4edf-bcd7-a4e29dd62f5e" />
+
+
+
 
 ## Features
 
@@ -153,9 +153,18 @@ All pages at 390 px, with a hamburger menu and single-column layouts.
 - **GitHub** — version control, documentation and teamwork
 - **Vercel** — live deployment at https://gradstart-topaz.vercel.app
 
-## Typography
+## Colour palette — light mode
+Swatch	Token	Hex	Use
+ 	Forest green	#16803C	Primary buttons, internship tags, stat numerals, step-card borders
+ 	Brand blue	#0B3D73	Headings, ghost buttons, links
+			
+ 	Deep navy	#082C54	Hero, call-to-action and footer bands
+ 	Soft blue-grey	#EAF1F9	Containers, tags, CV preview panels
+ 	Ink	#14212E	Body text
+ 	Muted ink	#506070	Secondary text
+ 	Outline	#D5DEE8	1 px card and field borders
+ 	Error	#B3261E	Validation errors
 
-![GradStart SL typography](images/design/typography.png)
 
 | Role | Typeface | Weights | Used for |
 |---|---|---|---|
