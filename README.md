@@ -153,10 +153,6 @@ Both typefaces are loaded from Google Fonts with system fallbacks. Text is set i
 - **Layout:** 1120 px container, 22 px grid gap, 14 px card radius
 - **Themes:** light and dark, driven by CSS custom properties
 - **Accessibility:** semantic HTML, visible focus states, `prefers-reduced-motion` support
-<img width="959" height="469" alt="image" src="https://github.com/user-attachments/assets/a4f41d4a-f1f4-4803-b611-5442dd39dedf" />
-<img width="959" height="469" alt="image" src="https://github.com/user-attachments/assets/6b61be75-6f09-4581-9451-8e2a6de6a456" />
-<img width="959" height="469" alt="image" src="https://github.com/user-attachments/assets/81dda3b7-538e-46b6-86c8-cab1a82517a6" />
-
 
 ## Running locally
 
